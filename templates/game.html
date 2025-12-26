@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Playing | Number Master</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #1e293b, #0f172a); font-family: 'Poppins', sans-serif; height: 100vh; margin: 0; display: flex; align-items: center; justify-content: center; color: white; }
+        .glass-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); padding: 40px; border-radius: 30px; text-align: center; width: 400px; }
+        .msg { background: #334155; padding: 20px; border-radius: 15px; margin: 20px 0; font-weight: 600; }
+        input { background: transparent; border: 2px solid #3b82f6; border-radius: 10px; padding: 10px; color: white; font-size: 2rem; width: 120px; text-align: center; margin-bottom: 20px; }
+        .btn { padding: 12px 25px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; margin: 10px; transition: 0.3s; width: 200px; }
+        .btn-submit { background: #3b82f6; color: white; }
+        .btn-play { background: #10b981; color: white; }
+        .btn-exit { background: #ef4444; color: white; }
+    </style>
+</head>
+<body>
+    <div class="glass-card">
+        <h2>Hey {{ session['name'] }}!</h2>
+        <div class="msg">{{ session['message'] }}</div>
+
+        {% if not session['game_over'] %}
+            <form method="post">
+                <input type="number" name="guess" min="50" max="100" required autofocus>
+                <br>
+                <button type="submit" class="btn btn-submit">Check Guess</button>
+            </form>
+        {% else %}
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                <h3>Main Menu</h3>
+                <a href="/play_again"><button class="btn btn-play">Play More</button></a>
+                <a href="/exit"><button class="btn btn-exit">Exit Game</button></a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

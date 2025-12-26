@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Master</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <style>
+        body { background: #0f172a; font-family: 'Poppins', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; color: white; margin: 0; }
+        .card { text-align: center; background: #1e293b; padding: 50px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        input { padding: 15px; border-radius: 10px; border: none; margin-bottom: 20px; width: 280px; font-size: 1rem; }
+        button { background: #3b82f6; color: white; border: none; padding: 15px 30px; border-radius: 10px; cursor: pointer; font-weight: 700; width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔢 Number Master</h1>
+        <p>Enter your name to play</p>
+        <form action="/start" method="post">
+            <input type="text" name="player_name" placeholder="Your Name" required>
+            <br>
+            <button type="submit">Let's Play</button>
+        </form>
+    </div>
+</body>
+</html>

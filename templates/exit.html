@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Summary | Thanks for Playing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .report-card {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        h1 { color: #3b82f6; font-weight: 800; margin-bottom: 5px; }
+        .thanks-msg { font-size: 1.2rem; color: #94a3b8; margin-bottom: 30px; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        th, td { padding: 15px; text-align: center; border-bottom: 1px solid #334155; }
+        th { background: #334155; color: #3b82f6; text-transform: uppercase; font-size: 0.8rem; }
+        
+        .return-btn {
+            background: #3b82f6;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .return-btn:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="report-card">
+        <h1>Thanks for playing!</h1>
+        <p class="thanks-msg">Great effort, {{ session['name'] }}! 🤜🤛</p>
+        
+        <p style="text-align: left; font-weight: 600; color: #3b82f6;">Your Session History:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Try #</th>
+                    <th>Guess</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in session['history'] %}
+                <tr>
+                    <td>{{ entry.round }}</td>
+                    <td>{{ entry.guess }}</td>
+                    <td>{{ entry.result }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="/" class="return-btn">Return to Entrance</a>
+    </div>
+
+</body>
+</html>
